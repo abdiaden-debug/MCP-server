@@ -1,6 +1,6 @@
 # mcp-server-coordinate
 
-An MCP server that extracts structured commitments from unstructured text — meeting transcripts, email threads, Slack logs, or SMS chains.
+An MCP server that extracts structured commitments from unstructured text meeting transcripts, email threads, Slack logs, or SMS chains.
 
 Given messy human communication, it tells you: **who promised what, by when, and under what conditions.**
 
