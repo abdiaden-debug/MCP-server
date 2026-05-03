@@ -1,0 +1,38 @@
+{
+  "name": "mcp-server-coordinate",
+  "version": "0.1.0",
+  "description": "MCP server that extracts structured commitments from unstructured text — meeting transcripts, emails, and threads.",
+  "keywords": ["mcp", "mcp-server", "commitments", "extraction", "claude", "ai", "productivity"],
+  "author": "Abdi Aden",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "mcp-server-coordinate": "./dist/cli.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "cli": "node dist/cli.js",
+    "test": "npm run build && node --test dist/tests/extractor.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@modelcontextprotocol/sdk": "^1.10.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abdiaden-debug/mcp-server-coordinate"
+  },
+  "homepage": "https://github.com/abdiaden-debug/mcp-server-coordinate#readme"
+}
