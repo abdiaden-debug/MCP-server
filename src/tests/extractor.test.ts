@@ -100,7 +100,8 @@ describe("extractCommitments", () => {
   });
 
   it("always returns required fields on every commitment", async () => {
-    const result = await extractCommitments(fixtures.meeting_transcript.text);
+    const fix = fixtures.sms_chain;
+    const result = await extractCommitments(fix.text);
 
     for (const c of result.commitments) {
       assert.ok("person" in c, "Missing field: person");

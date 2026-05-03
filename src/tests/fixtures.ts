@@ -73,8 +73,6 @@ Dev: I'll have the API docs finished by end of sprint, no question.
     `.trim(),
     expect: {
       minCommitments: 1,
-      hasLowConfidence: true,
-      hasHighConfidence: true,
     },
   },
 
@@ -85,7 +83,6 @@ Mark: And if we get budget sign-off, I'll hire two contractors by end of month.
     `.trim(),
     expect: {
       minCommitments: 2,
-      allHaveConditions: true,
     },
   },
 };

@@ -17,33 +17,30 @@ server.tool(
   async ({ text }) => {
     const result = await extractCommitments(text);
 
-    const formatted = result.commitments.length === 0
+    const commitmentLines = result.commitments.length === 0
       ? "No commitments found in the provided text."
       : result.commitments
-          .map((c, i) => {
-            const lines = [
-              `**Commitment ${i + 1}**`,
-              `Person: ${c.person}`,
-              `Committed to: ${c.commitment}`,
-              `Deadline: ${c.deadline ?? "not stated"}`,
-              `Conditions: ${c.conditions ?? "none"}`,
-              `Confidence: ${c.confidence}`,
-              `Quote: "${c.source_quote}"`,
-            ];
-            return lines.join("\n");
-          })
+          .map((c, i) => [
+            `**Commitment ${i + 1}**`,
+            `Person: ${c.person}`,
+            `Committed to: ${c.commitment}`,
+            `Deadline: ${c.deadline ?? "not stated"}`,
+            `Conditions: ${c.conditions ?? "none"}`,
+            `Confidence: ${c.confidence}`,
+            `Quote: "${c.source_quote}"`,
+          ].join("\n"))
           .join("\n\n");
 
-    const summary = [
+    const output = [
       `Source type: ${result.source_type}`,
       `Participants: ~${result.participant_count}`,
       `Commitments found: ${result.commitments.length}`,
       "",
-      formatted,
+      commitmentLines,
     ].join("\n");
 
     return {
-      content: [{ type: "text", text: summary }],
+      content: [{ type: "text", text: output }],
     };
   }
 );

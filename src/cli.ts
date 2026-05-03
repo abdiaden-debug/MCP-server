@@ -10,7 +10,7 @@ async function main() {
   if (args[0] === "--file" && args[1]) {
     text = readFileSync(args[1], "utf-8");
   } else if (args[0] && args[0] !== "--help") {
-    text = args.join(" ");
+    text = args.filter((a) => !a.startsWith("--")).join(" ");
   } else if (!process.stdin.isTTY) {
     const chunks: Buffer[] = [];
     for await (const chunk of process.stdin) {

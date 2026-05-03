@@ -25,7 +25,7 @@ const EXTRACTION_TOOL: Anthropic.Tool = {
   name: "return_commitments",
   description: "Return the structured commitments extracted from the text.",
   input_schema: {
-    type: "object" as const,
+    type: "object",
     properties: {
       commitments: {
         type: "array",
@@ -76,26 +76,25 @@ const EXTRACTION_TOOL: Anthropic.Tool = {
 };
 
 export async function extractCommitments(text: string): Promise<ExtractionResult> {
-  const response = await getClient().messages.create(
-    {
-      model: "claude-haiku-4-5",
-      max_tokens: 2048,
-      system: SYSTEM_PROMPT,
-      tools: [EXTRACTION_TOOL],
-      tool_choice: { type: "any" },
-      messages: [
-        {
-          role: "user",
-          content: text,
-        },
-      ],
-    },
-    {
-      headers: {
-        "anthropic-beta": "prompt-caching-2024-07-31",
+  const response = await getClient().messages.create({
+    model: "claude-haiku-4-5-20251001",
+    max_tokens: 2048,
+    system: [
+      {
+        type: "text",
+        text: SYSTEM_PROMPT,
+        cache_control: { type: "ephemeral" },
       },
-    }
-  );
+    ],
+    tools: [EXTRACTION_TOOL],
+    tool_choice: { type: "any" },
+    messages: [
+      {
+        role: "user",
+        content: text,
+      },
+    ],
+  });
 
   const toolUse = response.content.find((block: Anthropic.ContentBlock) => block.type === "tool_use");
   if (!toolUse || toolUse.type !== "tool_use") {
